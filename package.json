@@ -3,16 +3,19 @@
   "version": "1.0.0",
   "license": "MIT",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "prisma generate && tsc",
-    "start": "node dist/src/server.js",
-    "db": "prisma migrate dev --name init && prisma generate"
+    "dev": "node init && tsx watch src/server.ts",
+    "build": "node init && prisma generate && tsc",
+    "start": "node init && node dist/src/server.js",
+    "db": "prisma migrate dev --name init && prisma generate",
+    "preinstall": "node dist/setup.js"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.0.0",
     "@prisma/client": "7.0.0",
     "cors": "^2.8.5",
+    "dotenv": "^8.2.0",
     "express": "5.1.0",
+    "node-fetch": "^3.3.2",
     "pg": "^8.16.3"
   },
   "devDependencies": {
